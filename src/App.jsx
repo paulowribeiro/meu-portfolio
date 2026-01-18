@@ -164,7 +164,7 @@ const App = () => {
                 A materialização do seu <span className="font-serif italic text-stone-500">sonho</span> em alta fidelidade.
               </h1>
               <p className="mt-8 text-lg text-stone-500 max-w-lg leading-relaxed font-light">
-                Buscamos transforma conceitos arquitetónicos em experiências visuais imersivas, unindo precisão técnica e sensibilidade estética.
+                Buscamos transformar conceitos arquitetônicos em experiências visuais imersivas, unindo precisão técnica e sensibilidade estética.
               </p>
               <div className="mt-12 flex flex-wrap gap-4">
                 <a href="#projects" className="px-10 py-5 bg-stone-900 text-white font-bold text-xs uppercase tracking-widest rounded-sm hover:shadow-2xl transition-all">Explorar Portfólio</a>
@@ -323,7 +323,8 @@ const App = () => {
           <div className="max-w-7xl w-full h-full flex flex-col md:flex-row bg-white shadow-2xl rounded-sm overflow-hidden border border-stone-100 relative">
             
             {/* Área da Imagem (Esquerda/Topo) */}
-            <div className="relative flex-grow bg-stone-900 flex items-center justify-center overflow-hidden group">
+            {/* CORREÇÃO MOBILE: min-h-[50vh] força a imagem a ocupar metade da tela no celular */}
+            <div className="relative flex-grow min-h-[50vh] md:min-h-0 bg-stone-900 flex items-center justify-center overflow-hidden group">
               <img 
                 src={selectedProject.gallery[currentImageIndex].src} 
                 alt={selectedProject.gallery[currentImageIndex].caption} 
@@ -372,6 +373,7 @@ const App = () => {
                   </div>
 
                   <div>
+                    {/* ALTERAÇÃO AQUI: Substituído "Softwares" por "Hashtags" */}
                     <span className="block text-[10px] font-bold uppercase text-stone-400 tracking-widest mb-2">Hashtags</span>
                     <div className="flex flex-wrap gap-2">
                       {selectedProject.tools.map((tool) => (
